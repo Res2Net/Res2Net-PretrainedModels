@@ -9,14 +9,19 @@ from torch import nn
 import torch.utils.model_zoo as model_zoo
 import torch.nn.functional as F
 
+if __package__:
+    from ._checkpoint import GITHUB_RELEASE, load_checkpoint
+else:
+    from _checkpoint import GITHUB_RELEASE, load_checkpoint
+
 BatchNorm = nn.BatchNorm2d
 
 __all__ = ['res2net_dla60']
 
 
 model_urls = {
-    'res2net_dla60': 'https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net_dla60_4s-d88db7f9.pth',
-    'res2next_dla60': 'https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2next_dla60_4s-d327927b.pth',
+    'res2net_dla60': GITHUB_RELEASE + 'res2net_dla60_4s-d88db7f9.pth',
+    'res2next_dla60': GITHUB_RELEASE + 'res2next_dla60_4s-d327927b.pth',
 
 }
 
@@ -377,7 +382,7 @@ def res2net_dla60(pretrained=None, **kwargs):
                 [16, 32, 128, 256, 512, 1024],
                 block=Bottle2neck, **kwargs)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2net_dla60']))
+        model.load_state_dict(load_checkpoint(model_urls['res2net_dla60']))
     return model
 
 def res2next_dla60(pretrained=None, **kwargs):
@@ -386,7 +391,7 @@ def res2next_dla60(pretrained=None, **kwargs):
                 [16, 32, 128, 256, 512, 1024],
                 block=Bottle2neckX, **kwargs)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2next_dla60']))
+        model.load_state_dict(load_checkpoint(model_urls['res2next_dla60']))
     return model
 
 
