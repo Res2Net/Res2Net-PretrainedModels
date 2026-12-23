@@ -15,6 +15,9 @@ GITHUB_RELEASE = (
     'https://github.com/Res2Net/Res2Net-PretrainedModels/'
     'releases/download/imagenet-weights-v1/'
 )
+MODELSCOPE_RELEASE = (
+    'https://modelscope.cn/models/ggasvn/Res2Net-PretrainedModels/resolve/master/'
+)
 ALIYUN_OSS = 'https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/'
 _DOWNLOAD_TIMEOUT = 15
 
@@ -56,11 +59,14 @@ def load_checkpoint(url):
     destination = os.path.join(model_dir, filename)
     if not os.path.isfile(destination):
         os.makedirs(model_dir, exist_ok=True)
-        print('Downloading "{}" to {}'.format(url, destination), file=sys.stderr)
-        try:
-            _download(url, destination, hash_prefix)
-        except (OSError, HTTPException) as error:
-            mirror = ALIYUN_OSS + filename
-            print('Download failed ({}). Trying {}'.format(error, mirror), file=sys.stderr)
-            _download(mirror, destination, hash_prefix)
+        sources = [url, MODELSCOPE_RELEASE + filename, ALIYUN_OSS + filename]
+        for index, source in enumerate(sources):
+            print('Downloading "{}" to {}'.format(source, destination), file=sys.stderr)
+            try:
+                _download(source, destination, hash_prefix)
+                break
+            except (OSError, HTTPException) as error:
+                if index == len(sources) - 1:
+                    raise
+                print('Download failed ({}). Trying the next mirror.'.format(error), file=sys.stderr)
     return model_zoo.load_url(url, model_dir=model_dir, map_location='cpu')
