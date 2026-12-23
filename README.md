@@ -49,7 +49,7 @@ as the final fallback.
 Download the original ImageNet checkpoints from the
 [GitHub release](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/tag/imagenet-weights-v1)
 or the [ModelScope mirror](https://modelscope.cn/models/ggasvn/Res2Net-PretrainedModels).
-Each mirror provides direct downloads for the files listed below.
+The table lists direct download links for each checkpoint.
 
 | model |#Params | MACCs |top-1 error| top-5 error| Link |
 | :--: | :--: | :--: | :--: | :--: | :--: |
