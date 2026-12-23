@@ -63,4 +63,4 @@ def load_checkpoint(url):
             mirror = ALIYUN_OSS + filename
             print('Download failed ({}). Trying {}'.format(error, mirror), file=sys.stderr)
             _download(mirror, destination, hash_prefix)
-    return model_zoo.load_url(url, model_dir=model_dir)
+    return model_zoo.load_url(url, model_dir=model_dir, map_location='cpu')
