@@ -4,11 +4,15 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.nn import init
 import torch
-import torch.utils.model_zoo as model_zoo
+
+if __package__:
+    from ._checkpoint import GITHUB_RELEASE, load_checkpoint
+else:
+    from _checkpoint import GITHUB_RELEASE, load_checkpoint
 
 __all__ = ['res2next50']
 model_urls = {
-    'res2next50': 'https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2next50_4s-6ef7e7bf.pth',
+    'res2next50': GITHUB_RELEASE + 'res2next50_4s-6ef7e7bf.pth',
 }
 
 class Bottle2neckX(nn.Module):
@@ -169,7 +173,7 @@ def res2next50(pretrained=False, **kwargs):
     """
     model = Res2NeXt(Bottle2neckX, layers = [3, 4, 6, 3], baseWidth = 4, cardinality=8, scale = 4, num_classes=1000)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2next50']))
+        model.load_state_dict(load_checkpoint(model_urls['res2next50']))
     return model
 
 if __name__ == '__main__':

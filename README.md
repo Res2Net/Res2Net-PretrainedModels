@@ -30,7 +30,7 @@ e.g. , ResNet, ResNeXt, BigLittleNet, and DLA. We evaluate the Res2Net block on 
 PyTorch>=0.4.1
 ### Examples 
 ```
-git clone https://github.com/gasvn/Res2Net.git
+git clone https://github.com/Res2Net/Res2Net-PretrainedModels.git
 
 from res2net import res2net50
 model = res2net50(pretrained=True)
@@ -41,22 +41,27 @@ Input image should be normalized as follows:
 normalize = transforms.Normalize(mean=[0.485, 0.456, 0.406],
                                   std=[0.229, 0.224, 0.225])
 ```
-(By default, the model will be downloaded automatically.
-If the default download link is not available, please refer to the Download Link listed on **Pretrained models**.)
+`pretrained=True` reuses the local PyTorch cache. On a cache miss it downloads
+from GitHub Releases and falls back to the original Aliyun OSS if needed.
 ## Pretrained models
+
+Download the original ImageNet checkpoints from the
+[GitHub release](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/tag/imagenet-weights-v1)
+or use the individual links below.
+
 | model |#Params | MACCs |top-1 error| top-5 error| Link |
 | :--: | :--: | :--: | :--: | :--: | :--: |
-| Res2Net-50-48w-2s  | 25.29M | 4.2 | 22.68 | 6.47 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPbo7RnRUz-7ejhLg?e=gU2EZG)
-| Res2Net-50-26w-4s  | 25.70M | 4.2 | 22.01 | 6.15 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPbMavn7eawKhvCPY?e=TBHOuT)
-| Res2Net-50-14w-8s  | 25.06M | 4.2 | 21.86 | 6.14 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPdOTqhF8ne_aakDI?e=EVb8Ri)
-| Res2Net-50-26w-6s  | 37.05M | 6.3 | 21.42 | 5.87 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPc2mqy1h8324sxxI?e=Go4p7I)
-| Res2Net-50-26w-8s  | 48.40M | 8.3 | 20.80 | 5.63 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPdTrAd_Afzc26Z7Q?e=slYqsR)
-| Res2Net-101-26w-4s | 45.21M | 8.1 | 20.81 | 5.57 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPcJRgTLkahL0cFYw?e=nwbnic)
-| Res2NeXt-50        | 24.67M | 4.2 | 21.76 | 6.09 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPcWlWLXBuKxma7DQ?e=mt4dQf)
-| Res2Net-DLA-60     | 21.15M | 4.2 | 21.53 | 5.80 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPbWAqdcatece24vs?e=t3shXH)
-| Res2NeXt-DLA-60    | 17.33M | 3.6 | 21.55 | 5.86 |[OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPcjxCM0kAYHEaEd0?e=9WrBpj)
-| **Res2Net-v1b-50** | 25.72M | 4.5 | 19.73 | 4.96 |[Link](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_v1b_26w_4s-3cf99910.pth)
-| **Res2Net-v1b-101**| 45.23M | 8.3 | 18.77 | 4.64 |[Link](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net101_v1b_26w_4s-0812c246.pth)
+| Res2Net-50-48w-2s  | 25.29M | 4.2 | 22.68 | 6.47 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net50_48w_2s-afed724a.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_48w_2s-afed724a.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPbo7RnRUz-7ejhLg?e=gU2EZG)
+| Res2Net-50-26w-4s  | 25.70M | 4.2 | 22.01 | 6.15 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net50_26w_4s-06e79181.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_26w_4s-06e79181.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPbMavn7eawKhvCPY?e=TBHOuT)
+| Res2Net-50-14w-8s  | 25.06M | 4.2 | 21.86 | 6.14 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net50_14w_8s-6527dddc.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_14w_8s-6527dddc.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPdOTqhF8ne_aakDI?e=EVb8Ri)
+| Res2Net-50-26w-6s  | 37.05M | 6.3 | 21.42 | 5.87 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net50_26w_6s-19041792.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_26w_6s-19041792.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPc2mqy1h8324sxxI?e=Go4p7I)
+| Res2Net-50-26w-8s  | 48.40M | 8.3 | 20.80 | 5.63 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net50_26w_8s-2c7c9f12.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_26w_8s-2c7c9f12.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPdTrAd_Afzc26Z7Q?e=slYqsR)
+| Res2Net-101-26w-4s | 45.21M | 8.1 | 20.81 | 5.57 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net101_26w_4s-02a759a1.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net101_26w_4s-02a759a1.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPcJRgTLkahL0cFYw?e=nwbnic)
+| Res2NeXt-50        | 24.67M | 4.2 | 21.76 | 6.09 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2next50_4s-6ef7e7bf.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2next50_4s-6ef7e7bf.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPcWlWLXBuKxma7DQ?e=mt4dQf)
+| Res2Net-DLA-60     | 21.15M | 4.2 | 21.53 | 5.80 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net_dla60_4s-d88db7f9.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net_dla60_4s-d88db7f9.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPbWAqdcatece24vs?e=t3shXH)
+| Res2NeXt-DLA-60    | 17.33M | 3.6 | 21.55 | 5.86 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2next_dla60_4s-d327927b.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2next_dla60_4s-d327927b.pth) · [OneDrive](https://1drv.ms/u/s!AkxDDnOtroRPcjxCM0kAYHEaEd0?e=9WrBpj)
+| **Res2Net-v1b-50** | 25.72M | 4.5 | 19.73 | 4.96 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net50_v1b_26w_4s-3cf99910.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_v1b_26w_4s-3cf99910.pth)
+| **Res2Net-v1b-101**| 45.23M | 8.3 | 18.77 | 4.64 | [GitHub](https://github.com/Res2Net/Res2Net-PretrainedModels/releases/download/imagenet-weights-v1/res2net101_v1b_26w_4s-0812c246.pth) · [Aliyun OSS](https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net101_v1b_26w_4s-0812c246.pth)
 | **Res2Net-v1d-200-SSLD**| 76.21M | 15.7 | 14.87 | 2.58 |[PaddlePaddleLink](https://paddle-imagenet-models-name.bj.bcebos.com/Res2Net200_vd_26w_4s_ssld_pretrained.tar)
 
 #### News

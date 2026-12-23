@@ -1,15 +1,20 @@
 
 import torch.nn as nn
 import math
-import torch.utils.model_zoo as model_zoo
 import torch
 import torch.nn.functional as F
+
+if __package__:
+    from ._checkpoint import GITHUB_RELEASE, load_checkpoint
+else:
+    from _checkpoint import GITHUB_RELEASE, load_checkpoint
+
 __all__ = ['Res2Net', 'res2net50_v1b', 'res2net101_v1b']
 
 
 model_urls = {
-    'res2net50_v1b_26w_4s': 'https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_v1b_26w_4s-3cf99910.pth',
-    'res2net101_v1b_26w_4s': 'https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net101_v1b_26w_4s-0812c246.pth',
+    'res2net50_v1b_26w_4s': GITHUB_RELEASE + 'res2net50_v1b_26w_4s-3cf99910.pth',
+    'res2net101_v1b_26w_4s': GITHUB_RELEASE + 'res2net101_v1b_26w_4s-0812c246.pth',
 }
 
 
@@ -170,7 +175,7 @@ def res2net50_v1b(pretrained=False, **kwargs):
     """
     model = Res2Net(Bottle2neck, [3, 4, 6, 3], baseWidth = 26, scale = 4, **kwargs)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2net50_v1b_26w_4s']))
+        model.load_state_dict(load_checkpoint(model_urls['res2net50_v1b_26w_4s']))
     return model
 
 def res2net101_v1b(pretrained=False, **kwargs):
@@ -180,7 +185,7 @@ def res2net101_v1b(pretrained=False, **kwargs):
     """
     model = Res2Net(Bottle2neck, [3, 4, 23, 3], baseWidth = 26, scale = 4, **kwargs)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2net101_v1b_26w_4s']))
+        model.load_state_dict(load_checkpoint(model_urls['res2net101_v1b_26w_4s']))
     return model
 
 def res2net50_v1b_26w_4s(pretrained=False, **kwargs):
@@ -190,7 +195,7 @@ def res2net50_v1b_26w_4s(pretrained=False, **kwargs):
     """
     model = Res2Net(Bottle2neck, [3, 4, 6, 3], baseWidth = 26, scale = 4, **kwargs)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2net50_v1b_26w_4s']))
+        model.load_state_dict(load_checkpoint(model_urls['res2net50_v1b_26w_4s']))
     return model
 
 def res2net101_v1b_26w_4s(pretrained=False, **kwargs):
@@ -200,7 +205,7 @@ def res2net101_v1b_26w_4s(pretrained=False, **kwargs):
     """
     model = Res2Net(Bottle2neck, [3, 4, 23, 3], baseWidth = 26, scale = 4, **kwargs)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2net101_v1b_26w_4s']))
+        model.load_state_dict(load_checkpoint(model_urls['res2net101_v1b_26w_4s']))
     return model
 
 def res2net152_v1b_26w_4s(pretrained=False, **kwargs):
@@ -210,7 +215,7 @@ def res2net152_v1b_26w_4s(pretrained=False, **kwargs):
     """
     model = Res2Net(Bottle2neck, [3, 8, 36, 3], baseWidth = 26, scale = 4, **kwargs)
     if pretrained:
-        model.load_state_dict(model_zoo.load_url(model_urls['res2net152_v1b_26w_4s']))
+        model.load_state_dict(load_checkpoint(model_urls['res2net152_v1b_26w_4s']))
     return model
 
 
